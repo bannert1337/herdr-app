@@ -647,7 +647,9 @@ impl TerminalView {
         });
         if start {
             cx.spawn(async |_, cx| {
-                cx.background_executor().timer(Duration::from_millis(33)).await;
+                // 15 a second, not 30: every tick repaints the whole window, which
+                // is the app's largest steady cost (herdrdev/herdr-app#413).
+                cx.background_executor().timer(Duration::from_millis(66)).await;
                 cx.update(flush_output_clock);
             })
             .detach();
